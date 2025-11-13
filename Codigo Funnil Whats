@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Conversa — Filtro</title>
+<style>
+  :root{
+    --bg:#0b141a; --chatbg:#111b21; --bot:#202c33; --user:#005c4b; --accent:#25D366; --text:#e9edef;
+  }
+  html,body{height:100%;margin:0;font-family: "Segoe UI", Roboto, Arial; background:var(--chatbg); color:var(--text);}
+  .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+  .chat{
+    width:100%;max-width:420px;background:var(--bg);border-radius:16px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,0.45);
+  }
+  .msg{display:none;max-width:82%;padding:10px 14px;border-radius:12px;margin:8px 0;line-height:1.4}
+  .bot{background:var(--bot);align-self:flex-start;border-bottom-left-radius:0;}
+  .user{background:var(--user);align-self:flex-end;border-bottom-right-radius:0;color:#fff;}
+  .row{display:flex;flex-direction:column;}
+  .btns{display:none;margin-top:6px;}
+  .btn{background:var(--user);border:none;color:white;padding:8px 14px;border-radius:8px;margin-right:8px;cursor:pointer;font-size:14px}
+  .btn.secondary{background:#0f7a63}
+  .videoWrap{display:none;margin-top:10px;text-align:center;}
+  .videoBox{width:100%;max-width:400px;margin:0 auto;border-radius:10px;overflow:hidden;background:#000}
+  .videoBox iframe, .videoBox video{width:100%;height:220px;border:0;display:block;}
+  #whatsappBox{display:none;margin-top:16px;text-align:center;}
+  .waBtn{display:inline-block;background:var(--accent);color:#fff;padding:12px 18px;border-radius:28px;text-decoration:none;font-weight:700}
+  /* small screens */
+  @media (max-width:420px){
+    .videoBox iframe, .videoBox video{height:200px;}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="chat" id="chatRoot">
+      <div class="row">
+        <div id="m1" class="msg bot">Ei, chefe…</div>
+        <div id="m2" class="msg bot">Tenho uma pergunta rápida:</div>
+        <div id="m3" class="msg bot">👉 Alguma vez já sentiste que estás a perder o fogo e a potência na hora do sexo?<br>Ou que a tua parceira já não sente o mesmo prazer contigo como antes?</div>
+
+        <div id="btns1" class="btns">
+          <button class="btn" onclick="responder('Sim')">Sim</button>
+          <button class="btn secondary" onclick="responder('Não')">Não</button>
+        </div>
+
+        <div id="m4" class="msg bot">⚠️ Então presta atenção — porque o que eu vou te mostrar agora mudou a vida de muitos homens como tu.</div>
+
+        <div id="btns2" class="btns">
+          <button class="btn" onclick="abrirVideo()">Quero saber como!</button>
+        </div>
+
+        <div id="videoSection" class="videoWrap">
+          <div class="msg bot" id="mVideoText">Muito bem!<br>Assiste este vídeo curto. É o vídeo que muitos chamam de “o segredo do fodedor agressivo” 💥</div>
+          <div class="videoBox" id="videoBox">
+            <!-- Player será criado aqui dinamicamente -->
+            <!-- Se preferires usar mp4, substitui por: <video controls src="LINK_DO_MP4" poster="LINK_DO_POSTER"></video> -->
+            <div id="playerContainer" style="background:#000; height:220px; display:flex;align-items:center;justify-content:center;color:#fff;">
+              Carrega em "Play" para ver o vídeo
+            </div>
+          </div>
+        </div>
+
+        <div id="whatsappBox">
+          <a class="waBtn" id="waLink" href="https://wa.me/258847616249?text=Olá,+vi+o+vídeo+do+Fodedor+Agressivo+e+quero+comprar" target="_blank">👉 Continuar no WhatsApp</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+<script>
+  // sequência de mensagens com delays
+  function show(id, delay){
+    setTimeout(()=>{ document.getElementById(id).style.display='block'; document.getElementById(id).scrollIntoView({behavior:'smooth'}); }, delay);
+  }
+  show('m1', 800);
+  show('m2', 1800);
+  show('m3', 3200);
+  setTimeout(()=>{ document.getElementById('btns1').style.display='block'; document.getElementById('btns1').scrollIntoView({behavior:'smooth'}); }, 5200);
+
+  function responder(resp){
+    document.getElementById('btns1').style.display='none';
+    var u=document.createElement('div'); u.className='msg user'; u.style.display='block'; u.textContent=resp;
+    document.getElementById('chatRoot').appendChild(u);
+    u.scrollIntoView({behavior:'smooth'});
+    if(resp==='Sim'){
+      setTimeout(()=>{ document.getElementById('m4').style.display='block'; document.getElementById('m4').scrollIntoView({behavior:'smooth'}); },1200);
+      setTimeout(()=>{ document.getElementById('btns2').style.display='block'; document.getElementById('btns2').scrollIntoView({behavior:'smooth'}); },2800);
+    } else {
+      setTimeout(()=>{ 
+        var alt=document.createElement('div'); alt.className='msg bot'; alt.style.display='block';
+        alt.innerHTML='Mesmo que aches que está tudo bem, vais gostar de ver isto. 😉';
+        document.getElementById('chatRoot').appendChild(alt);
+        alt.scrollIntoView({behavior:'smooth'});
+      },1000);
+      setTimeout(()=>{ document.getElementById('btns2').style.display='block'; document.getElementById('btns2').scrollIntoView({behavior:'smooth'}); },2600);
+    }
+  }
+
+  // Função que abre / injeta o player
+  function abrirVideo(){
+    document.getElementById('btns2').style.display='none';
+    document.getElementById('videoSection').style.display='block';
+    document.getElementById('videoSection').scrollIntoView({behavior:'smooth'});
+
+    // Aqui tentamos inserir o player Vturb via script (se o host permitir)
+    // Se o host bloquear scripts externos, substitua este bloco por um <video> com src MP4.
+    // Código do player Vturb (se o serviço permitir injeção)
+    try {
+      // cria iframe simples que aponta para o player público (se disponível)
+      var iframe = document.createElement('iframe');
+      iframe.setAttribute('allow','autoplay; encrypted-media');
+      iframe.style.border='0';
+      iframe.style.width='100%';
+      iframe.style.height='220px';
+      // Substitui isto pelo URL público do teu player se tiveres (ex.: link do vturb em modo embed)
+      // Se não houver URL público, recomenda-se hospedar MP4 e usar <video>
+      iframe.src = 'about:blank'; // <<-- opcional: substitui por URL do player embed se existir
+      var pc = document.getElementById('playerContainer');
+      pc.innerHTML = ''; pc.appendChild(iframe);
+
+      // ---- fallback: se tiveres o arquivo .mp4, descomenta e usa esta alternativa:
+      // var vid = document.createElement('video');
+      // vid.controls = true;
+      // vid.src = 'LINK_DO_SEU_MP4_AQUI';
+      // vid.poster = 'LINK_DO_POSTER_AQUI';
+      // vid.style.width='100%'; vid.style.height='220px';
+      // pc.innerHTML=''; pc.appendChild(vid);
+
+      // MOSTRAR o botão do WhatsApp automaticamente após 7m47s (467000 ms)
+      setTimeout(()=>{ document.getElementById('whatsappBox').style.display='block'; document.getElementById('whatsappBox').scrollIntoView({behavior:'smooth'}); }, 467000);
+
+    } catch(e){
+      console.warn('Não foi possível injetar player automático. Sugestão: hospedar o MP4 e usar tag <video>.', e);
+      // ainda assim mostra o botão após tempo configurado
+      setTimeout(()=>{ document.getElementById('whatsappBox').style.display='block'; }, 467000);
+    }
+  }
+</script>
+</body>
+</html>
